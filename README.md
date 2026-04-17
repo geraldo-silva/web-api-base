@@ -65,4 +65,33 @@ Este é um diagrama do ambiente que deverá ser montado no Microsoft Azure, util
 
 
 ## Solução
-O código está pela metade, e você deverá dar continuidade obedecendo as regras descritas acima, para que no final, tenhamos um programa funcional. Procure pela palavra comentada "TODO" no código, em seguida, implemente conforme as regras acima, incluindo a sua publicação na nuvem.
+O projeto foi concluído seguindo as premissas de arquitetura em nuvem e boas práticas de desenvolvimento .NET. Abaixo estão os detalhes das implementações realizadas:
+
+### 1. Persistência de Dados (SQL Server)
+- **CRUD Completo:** Implementação dos métodos `ObterPorId`, `Criar`, `Atualizar` e `Deletar` no `FuncionarioController`.
+- **Entity Framework Core:** Utilização do `RHContext` para operações síncronas de banco de dados.
+- **Mapeamento:** No método de atualização (`PUT`), foi garantido o mapeamento de todos os campos (Nome, Endereço, Ramal, Email, Departamento, Salário e Data de Admissão) para evitar perda de dados.
+
+### 2. Logs de Auditoria (Azure Table Storage)
+- **Integração NoSQL:** Configuração do `TableClient` para conexão com o Azure Storage Account.
+- **Fluxo de Auditoria:** Cada operação de escrita (POST, PUT, DELETE) gera automaticamente um registro na tabela `FuncionarioLog`.
+- **Estrutura do Log:** 
+    - **PartitionKey:** Definida como o `Departamento` do funcionário para otimizar consultas por setor.
+    - **RowKey:** Gerada via `Guid.NewGuid()` para garantir unicidade.
+    - **Tipo de Ação:** Identificação clara se o log refere-se a uma *Inclusão*, *Atualização* ou *Remoção*.
+
+### 3. Configuração e Nuvem
+- **Connection Strings:** Configuração centralizada via `IConfiguration` para as chaves `SAConnectionString` (Storage Account) e `AzureTableName`.
+- **Resiliência:** Implementação do método `CreateIfNotExists()` no acesso às tabelas para garantir que a infraestrutura de log esteja disponível na primeira execução.
+
+## Como Executar
+1. Configure as strings de conexão no `appsettings.json`.
+2. Execute o comando `dotnet ef database update` para criar o banco SQL.
+3. Inicie a API e utilize o Swagger para realizar os testes das rotas.
+
+## Tecnologias Utilizadas
+- .NET 6/7 (ASP.NET Core)
+- Entity Framework Core
+- Azure App Service
+- Azure SQL Database
+- Azure Table Storage
