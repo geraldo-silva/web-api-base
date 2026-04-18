@@ -65,7 +65,7 @@ Este é um diagrama do ambiente que deverá ser montado no Microsoft Azure, util
 
 
 ## Solução
-O projeto foi concluído seguindo as premissas de arquitetura em nuvem e boas práticas de desenvolvimento .NET. Abaixo estão os detalhes das implementações realizadas:
+AlrO projeto foi concluído seguindo as premissas de arquitetura em nuvem e boas práticas de desenvolvimento .NET. Abaixo estão os detalhes das implementações realizadas:
 
 ### 1. Persistência de Dados (SQL Server)
 - **CRUD Completo:** Implementação dos métodos `ObterPorId`, `Criar`, `Atualizar` e `Deletar` no `FuncionarioController`.
